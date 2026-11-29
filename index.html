@@ -427,13 +427,13 @@ var lastId = null;
 var draws = 0;
 var seen = {};
 var seenCount = 0;
-var history = [];
+var histItems = [];
 var soundOn = true;
 if (savedState){
   if (typeof savedState.draws === "number") draws = savedState.draws;
   if (savedState.seen){ seen = savedState.seen; seenCount = Object.keys(seen).length; }
   if (savedState.history && savedState.history.length){
-    history = savedState.history;
+    histItems = savedState.history;
     /* titleCache is filled lazily on draw */
   }
   if (typeof savedState.soundOn === "boolean"){ soundOn = savedState.soundOn; soundBtn.textContent = soundOn? "\uD83D\uDD0A ON": "\uD83D\uDD07 OFF"; }
@@ -551,8 +551,8 @@ function finish(entry){
   if (!seen[entry.id]){ seen[entry.id] = true; seenCount++; statUnique.textContent = seenCount; }
 
   var item = {id:entry.id, ch:entry.ch, title:null, failed:false};
-  history.unshift(item);
-  if (history.length > 10) history.length = 10;
+  histItems.unshift(item);
+  if (histItems.length > 10) histItems.length = 10;
   renderHistory();
   saveState();
 
@@ -605,15 +605,15 @@ function saveState(){
   try{
     var sel = [];
     for (var i = 0; i < CHANNELS.length; i++) if (CHANNELS[i].selected) sel.push(i);
-    localStorage.setItem(LS_KEY, JSON.stringify({history:history, draws:draws, seen:seen, selected:sel, includeShorts:includeShorts, soundOn:soundOn, autoOpen:autoOpen.checked}));
+    localStorage.setItem(LS_KEY, JSON.stringify({history:histItems, draws:draws, seen:seen, selected:sel, includeShorts:includeShorts, soundOn:soundOn, autoOpen:autoOpen.checked}));
   }catch(e){}
 }
 function renderHistory(){
-  if (!history.length){ historyEmpty.style.display = "block"; historyList.innerHTML = ""; return; }
+  if (!histItems.length){ historyEmpty.style.display = "block"; historyList.innerHTML = ""; return; }
   historyEmpty.style.display = "none";
   var html = "";
-  for (var i = 0; i < history.length; i++){
-    var v = history[i];
+  for (var i = 0; i < histItems.length; i++){
+    var v = histItems[i];
     var c = CHANNELS[v.ch];
     var titleHtml;
     if (v.title) titleHtml = '<a class="h-title" href="' + watchUrl(v.id) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a>';
@@ -630,7 +630,7 @@ function renderHistory(){
 autoOpen.addEventListener("change", saveState);
 var clearBtn = document.getElementById("clearHistory");
 if (clearBtn) clearBtn.addEventListener("click", function(){
-  history = []; draws = 0; seen = {}; seenCount = 0; lastId = null;
+  histItems = []; draws = 0; seen = {}; seenCount = 0; lastId = null;
   statDraws.textContent = 0; statUnique.textContent = 0;
   renderHistory(); saveState();
 });
