@@ -274,7 +274,8 @@
 
       <section aria-labelledby="historyH">
         <h2 id="historyH">当たった履歴</h2>
-        <p class="sec-note">直近10件まで表示します（このページを開いている間だけの記録で、保存はされません）。</p>
+        <p class="sec-note">直近10件まで表示します。この端末のブラウザに保存されるので、ページを閉じても残ります。</p>
+        <p><button type="button" id="clearHistory" style="border:2px solid #ccc;background:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer">履歴と記録を消す</button></p>
         <div class="empty" id="historyEmpty">まだ引いてないよ。スロットを回してみてね！</div>
         <ol class="history-list" id="historyList"></ol>
       </section>
@@ -306,6 +307,10 @@ var CHANNELS = [
 {key:"nekooji", name:"ネコおじ", role:"プロデューサー／ナレーター", color:"#757575", yt:"https://www.youtube.com/@nekooji", x:"https://x.com/nekooji1103", ids:"AnDbQ9Brtk4,GYiYJ43k1JI,FORPY55nbHA,xoHi3hxyrAQ,JyzU8buZ248,mInSETuVMP4,yi4d-fOwgrM,VZt2WSaqSxI,UlcMvzXfPi0,uQux9-DQ2IA,7Yf96rUOvHM,-NtAPCqX9dI,0MrRjKDJkWY,SwgsPYkTSW0,kP0IEwzAb-c,XRD35e8FHtk,ew3ETILMUUM,v79_yga-HHE,1WHYhDEdclQ,vXRLcxbkdKo,TuadBsqB_sE,ba85VVPx_-8,5wIfxzKcgXA,cA2iMtn6vz4,HphtCHfPqeg,ER_S4nRGzl8,kHsnn469t18,IiKaSkS75QQ,8x1rTZxtRp8,e5LrmtGxfGo,Alr12jYjkKU,yAIyT0OaVQE,JcPDDMWnt6Q,vMxCqYAct6o,IAC-uwK_RAE,91ydo18aD3I,xVtQ5LkIg-k,CZf3aPYGmTM,pJKEBT4gFHQ,FhqddHcraeQ,ZMffv8xEzms,i14gxQL4r_E,IiLONKqPdc8,8jTpbyuB1Rc,nCJwFiakPVY,O3rwtTsXFE8,92uEEyUSAAc,KqL5ktj5Fzk,TJ5xpO5B69g,usiZbxUg1tY,3UmGcC7V7JM,TBhic_EAEYc,aERgmYVW31Q,uS2Bg5W6TeI,1B6tDPFXwm0,kWDZb7NE9JQ,LhLQt4t5Ix8,Ro3oNAgeKD4,mFDLvG961Bs,4GgAkMBC-VI,8AufvElwXTE,LqdkM1PkXIs,THUFRSnlkXU,f_YJI0M1JSo,BNcBGrZKqYY,ZUxni4Wc-po,LMZ27rv7xHo,6bYaPniL91E,TRAw6O0DGU8,KUlKt_jaB6E,cUC4YdGn8qQ,j2UpLRd3Ct8,rYAVe7Bdo6I,5aLVmnHw7LI,ONHER0XM988,7GE-Kr9MVJ4,Fcpc-Pbhd9c,vZRbQB2VNV4,NAdv4_Inbz0,EiwFrKVmIcY,KOLQu7Ej_sM,moYKDiHcmLM,gGdPv91uPrg,n7OmH6YvonE,LqQCe9S37tM,DtnVIR4xUtU,ZusUY-kqpA4,rhPEvDbcdxU,NZvTK0R6_KY,wjt9Xe_NLxM,99PTVgr0bow,3BV9zVw81-s,ECt9iO9voz0,Q1vNh8-QUxU,GBuESbk0wsE,buD4FIqADU4,8X4TKyKB3Jg,UNQNoNVhq1U,ejpekNUvlVQ,XIqNHHhEQmI,9rLlfgie0ug,2MluGqS1w_E,SPckrCbhnbQ,LONp1wJnL1U,fidQ1lo2JH0,vGL1ZPqvS3Q,0bxLd5EV3DY,3uVetNgDFqw,K_dOYhDgkjo,YO5AqgS3450,7BVWlDQNoLQ,CGY0jM7sMN8,2OqlXpT_An4,QZNXhyKNjno,R8U-bb6Z9jM,cFjqCUKAiEY,T1G8H51GxzQ,-cN5BimN2eI,-rVNm1KtFsk,XG6PlQWhi6c,0C3CqTmwjiI,pyWadCNocZg,hSx27gloi0Q,lAkaPOZtjWE,izZkZS08CQA,xaj7foq38eM,W9j5Xx9P7Yk,Bg90POHlIrI,chgK0Podl8s,BjRuvibF1yY,tJllv0_ZrXI,Udvgm-RMmEM,qwQ_SARUG4A,WUZew9Om7E4,p31fvEMOt28,CwfNoXyH4do,gx4PaRb5H_Y,rzHlqP5HBx4,caG_zoud_2Y,JVAVwkfKcnk,tpuuNyiKbtk,U72zva0re8Q,ZqV0X5FCfxg,3oM5Bt4aOLQ,_WxnZ-UPaXk,WNAK-vjWK68,QZGySwI6MqM,7pYAK-YRxTI,vMBXvjRhslE,dfWjGXgnQLA,7ozfvj4O9DE,UdZQAjUHkvE,O2wNvDYU4Lk,EW0P4zg3Ajk,df8yP2p2OGQ,0-HBsYe9kjI,q3c99LEkCyY,iXFJXm3dys4,x3oLUtI95oQ,2o2WNA-k6TM,fq7VKrudmEs,d8VeY0_FVsc,au6C06oEQr8,2z31Lg-IWPI,_qJyAAemGwA,iiA14qKPZWs,BKTHlat8ZBs,yQHvZ-oajI4,v7cy80Zq9Zs,nQGMGPMjpoM,_4tzwOpHnk4,3NYDN_hgdes,Sw7mM5H6ZI8,oTmX6dkbR58,o3NGyQm062A,s_EKfXPMEUc,0AgPuaS7riE,TVT0usDQRpc,Yk--BSL9O8Q,sepVD2YgvRU,m5hYZiyYcFw,VZDUiDFKnfM,70KdHFRv8XI,IjQMsXd-LFI,_0ECiYbyHL8,ZgwwQL3JijE,5_EC8Wd1fP8,U_JmmLUq6iw,BZWTfp4pvdQ,_S10ZKoQr80,k37NKI27t8Y,TSEvaAL_shU,kroHlstU124,ev0kUWo6ZmI,o7qsCLlKbjI,w9WfU7Ve97w,6Ifjy1VFSbY,H7itXaNPNuw,q7Pim1djf9A,3C6O5oimCQY,pxHfpDiLMTw,p_NF9aOSB1k,jSxjoTdrgE4,YavJPyKHtX8,fSALu31NF_0,dcoxKyGurjc,i_1naffoQSc,VnuDjCdOUf4,fChzemPUXwo,JOAqIpSn--M,RLUQH4f5owk,Iy2B5yIB96g,kwDj-XIUHRY,sYfzMIoWcVc,xSIdoaojvJg,LpJyNzYNpsY,_o95aNEhhY8,7_vIhP9xtl8,k6pzzwc_O_E,MnnhJNdGmm0,I_OHFUqd9n4,o1qdS6G5HXo,6CZBi1Z-rqo,2yGUU3WdeRQ,YAFNj8uopvo,BmVkzjJ-uVw,_zrvl_BVwdQ,L37GNwUh3zQ,ARj7f46p7z0,jWL-RSo7j34,JBDDsvJ71iA,bz5V3HXDaw0,yHwvyPdNRKk,x6219dsvAVU,J109JaE08Ps,L21jah3RRRs,_rJ6UMZIJmI,1Kz3BjsSLz0,0LdUFy08YvY,DB9dJWsPzLI,us4TpdBpjaQ,jr12jPDQlUA,a11Y4mjswc4,4WeKUdnaFpA,UgfpFZc6Grs,sORjC2xO-B8,_VdvgGyh31o,nmjICtYboG8,_koUB0x6x_Y,FUaZSkFk69o,FaLm4Q8PJQc,PR53AB50o20,PeIexfARNj8,JH-5NvXfxqE,IU47AMei968,YmB5lpSaF5A,9Jkgd-ZKFjo,s6Sm5Wi1yzo,aWu4axpFdu8,BWgtInvsYuE,KRNGT1pQlmM,DeI74s875Iw,T4TjyywgelQ,5o4zImWUVzE,nsK6I3zaWqc,uvQ6J6OO_zs,VIs2MDnLX-c,qD7kt-ahS6o,lGEBUFDlVHg,qN7E5GyzQUQ,lDwp-NgIWQc,NL4RkYbauEQ,O2SC-IyQPw4,kv6F8cVU5Hw,YhKT_4ENvAY,dgoOnZ8QWE0,H2nI536NX-w,CiM9-mGrH4g,WcZeGkmdMZk,n1vw1nvoBQA,4j8nkibwEro,dNu79BZMs5c,Xzzd4-8y8aU,nakw1ZK-Sdg,iTGsBI8X7E0,jM-6ARbzZhI,W-IdnoxgGMs,c9v8o2EoMMo,HMimONOqCVk,vsj73a7g1qI,gPcds3zHWOE,8nUPEbgFSYA,4cyoVSqbG6c,4cdGyaByz6M,zjCIrOi1uxc,-3vzLbMTqqA,iNedP8mN274,uhUZF-QJY_Y,PSNGV2Y_Oas,9d5wdHs0VSs,ZkSB5jtPiCc,Bg1tHs2kGcc,DF9GumiDD5g,SBAofoNzkOs,hBynmXjc1JM,1oxCpcBloNQ,EaqRKZfWcJM,JNNiXI5w3zs,UJS1WwmxWbk,xM62nL-4TyA,T1w6VIGxtKY,rFfwutYGnoY,fD6cUIG7p5w,7XeXCJPHBS0,lP6pbmxF85w,jo3lngPdYSA,TEYaVHULqD4,esJDOpRyO84,SgrboUVJnRs,lRFaMxydfsM,jygfK6tse9o,_3boygZByVQ,zwO3V5tEJiQ,sIg9pgPe9wQ,we46peIaTtw,33NnY297jrY,dQbOnBXDKKw,YUnEBGEXU9U,LXc1GBvP9Rw,ZnJul8Vc0Ho,JMRQTzfCZDQ,pZV8ZX4goM8,yIl3I_-rWS4,UT0eWMkSaio,QgNW8Jnf6Zs,lAiQGLO_Znw,0n3-YlgE9Dk,-YXZbsIgNeY,HQ---93zHhA,ZXF1loCuZko,bJVwcvEedUc,Oor8Hwkzk10,B77JVHSERRM,8qSToLIlXAE,XXFsZ97KsNk,i8lpn0rmvbY,pp7KDx5e3F0,Z604Ir4KUTw,KWQ7diGhbjk,dvyXrdemaNE,ChHNMppb0S4,8VgfHNAZOaU,kAayMIVBAMw,PcO_LXwGH8g,_8evNeMuEwU,yvD6vKg5sVE,WlHz_1ChJ5Q,tk00rUYAFIg,0V-0mRF11pk,iapRJBFSBf8,eGuea04oemo,7ODqfWDyqDU,ftWutcJviNI,l6ABbuJaw1E,lG691-yn9YY,OvMYffjp8YE,1laa3K82V-w,vVyqNI7iC0o,j1nwrz9Ec_U,yQ_ckqWVrm0,gB6DE4NZYkI,T0ZgHlLPZPk,Yv3iMHpiZwM,1udZ7WED4ek,fmJh0Sc-qCY,MrSVN4JN0Fk,ZzuNnaLCFuM,3LpNetbwres,UC3pThzZSA0,TYwRDQ2TUk8,8h3yKj52B18,QKoxwNzMrL4,m39YKyqTfAE,EulNDcqZWlM,C3NNEVKTD0Q,LsdY7ELA47E,IN6gHw08qBQ,UfXTJymK9XM,UJmZG8ZjqWo,bIjujkBePyA,fMYwdKAgTkk,LDB9Zj7Ceyk,rM9pm9WmESs,ygqE8oMqLKk,EaLhqwT67kU,di2U4gSWD2s,rDQjjN1UPiA,hvPXjpgSOmQ,v1_CrxK1CKc,qyGx-A-Y5kU,oXAydirPPZU,N5JqEd0hkQ8,dzNioDT-bXU,d5QRZlqM8HI,sR6bIb7kEic,LIPLYYUQY-4,K6rbrTz6aUI,b2n_E5Egr4Y,gT9tPYKlAaU,rutAkt--CdI,3W1GmkWc5qY,IAxYX6xPVQA,xZnG9H3igt0,7eFvn-bwtvU,jaDKNul6bA4,lHslaQrH1r0,_4s4LjvBKN4,CH-K71qmWVk,Mnddlo39lOE,IyYXywIs3CQ,_icstQMiuTU,WXCdA0kMbbo,llCA_X-t9ws,Jq9SM8u2j8U,pObAmUNtWhQ,4novRajkJ5U,XKsFZJT9rIc,WiXFHCxQqmo,nOsuET-OyNg,9ijzgrhpB24,h8_Wyn7Zgoc,RlrHHJ9fhlw,MkfuvULGwJo,-fBcfgomMI8,LfI3HwuYhlE,_ZVb1jbbl8M,fbntaM8ebl4,4i4AGJrC_Ag,vxEGqKbB7AM,-GiTYb_aFCU,S7QFUp43y1Q,pN1S7mG5A5U,Cw2hYe-ZWCw,Kwcq9KoU2KE,fcSrRfGj2ZU,wpC_Qo--BU0,BzjnByEr-8U,lH-AqLm411o,fYCu6D7apmc,OuPo0lAvd_8,pPHbQQF2wgk,BsydJga77ZY,qvaGL4yfBt8,3_XinqypSoM,llclTmBwISA,UHhazEGbXKE,GfzSZtCH85M,koFPhY5ysU0,9A5zbWSZvO4,HagWiXwi7w4,2Eded9kGZ4k,mJQi_qBTRMU,Y8jFM1x9nTM,tVIeYqSf0k0,v-jMnUHlBoM,9MeIKbfJcVg,izZkc-CrUtE,k8XBAT4KnHI,o9-XI1fl_Ow,mzEJQKDhq6U,Qjbsamv0a04,uG6SqrBT7V8,b6uGUiib2Fc,1aBa9Ptc4xs,bsM9n-VjFFs,bZen502YAMY,Ealm_H5T6sE,W8C4Aqxa3eM,RzVER_SWycI,UJk9YT_Hldo,U-aAsWYZPkw,Pa84aDfkrXs,aJ7C3k54_FU,4pg5TDPzl_Y,td72F-VpFsE,cVIkQqPoqh4,3KoSdanBkbQ,Kv3BfYhCLWA,kLTmdA7AiUA,16oviagzpEs,rAN-yUND8Wk,oGvEuHt5oH4,DooUqHh9ytY,oUXYJ3qQ0aw,H1tx_UoKpbA,YVZToKr9md0,Q3mUtvmS9Hg,-GzH7D2HpC0,jMuZWT3tLlc,CN_ci5zKKGY,ekjYs1ioA_k,uQ5mjxpaaq4,PKdHF7j_ULA,r7uyH4dY8_g,ghyM7gKBV8s,iNEpP-J8tyw,gB79Mp_yvAQ,abeknpdAMQc,foXH5jraHgQ,-4GjgUn5OXw,gRGEwUFKbnw,A7uPUC4Sy_8,Bob8RVYn0Pw,qnYruHjK6u8,YYM5HLbOBO0,kjRcI5TV5p0,VVuod20CwD8,fjPbUGDuO_g,eAbj-B3P94Q,aBQY3oj8tVU,WBsbWT4oPwQ,Mv_TjaNOk0M,N5mtqOrSZ7Y,67ltBOXOMh8,-RQi-aaO7J0,VVaTlykUz64,3bj53EBe7F4,5hvg4njDnPU,wkOPDJAUrmY,Swwuxcjuv_4,WykKBmmeHFQ,YpLM7Nmv6-I,M4dWIVQR9Hg,j14YZiIMh7E,Q6o6nb9H-fk,1jl19bobDGA,3Yaj_1xGKb0,1elpdVxssn0,ENx2XYVojrI,u2GaIt8MJsA,A08Rd3lIAxU,3RlJy3AN19M,1jRbmhcHxF8,so1Kz-ITtmo,nkwka5oHTh8,AGcSFJUDs2g,GdqonbHDuFE,hxCh20a7PAc,wDTIg9c-9-k,rkMLWa9VqjI,nzz-tWB6HzI,ahORldpiwp4,nv8tcMsC2s4,GyTszpGnmbU,MAB6LLGEr6k,yQ6gguU9yF4,Q1bOhf1hCIU,ft83jrDjY_g,7v5i3l-KXlw,c_B4ejQE6vQ,wovx5MeEYEc,jKzT7ze33T4,BaQ7XD5OZDI,m3iIIryv5Cw,Ldp9yZQkg-U,-Z2Gw5DUJi4,-0MP-ome78s,RY9vRPGZsgE,DYsMm6R_r8A,H2p8faKoPhg,P7ucDjN58y8,bVQsMK9UsEg,8WlEghwD_8s,k7Nc3_mUYdQ,4wBsSLXKhaE,60wio67jb44,rmkPYVyJenk,phLsXaGIEfI,jIbZXUSUIJE,9cNSu9X24Iw,MAo7t00Di5U,dXva_Dw7Dz4,RiBBpbmfvaA,qrTDE-Mw8K8,MOBKmsOSgWA,O1aztd_6ePs,Q8r4fIJX3_o,q7UpBsuleQE,SNF50gdQQhU,xlH4-nemRKI,FAve26PnBmU,_sHV7cX1UBY,3RH-xXF7jnY,-06uJVH6n6U,lD4kYgr11Sc,mUaPp7C0tVA,oCEfG1K_dU4,RdjjhHtZ2AY,O43m9QRtrKA,ZI9ueDRbN_E,l3zX5b83QHM,bIXwtxuDVTo,0uF9hpkywWQ,-NLLpuzwf-4,jIpPflkZ4AQ,JZnLwZCM_Hw,N6IYOedhoHI,iABc-CbntJQ,KaAkiXhKmtQ,_RbJvoHCBII,uI-Ic9u5MLU,u7EvqGThKg0,OpdLQgxcKDs,TZTbEZtRyjk,HOaDdNnlKdI,6wVhcGRAieA,3nXz4HDoaqM,JmyxyjkqsNs,5Na7HfY-CKk,IQISCB4wXW0,oXvIvPMjpec,OEoASwUwL_U,Nr3tuCtmoqQ,i0-7_5d87bg,UiRbQpTrxrI,o4p4VC0YEII,me1BmBwbai4,qjhH5WxOT_I,DfwUnZst1gE,-6n-QCyw51U,16Xps3UPlYs,U6daxb6Wnvc,ZyxAsv7DG2A,U5GpThe8lKQ,bxFOk6jH4PE,yJurjWCi1EE,9SaN5mI6CJg,IA2I69u_zx0,dabQfP_ZIAg,YAjKkPDkdPE,8REBHwsWzL4,rlx3lSITKFk,hkzT8ojbswM,2WkynxBrYic,SEB4BaRNjeo,qls2Wg-Uu2E,Qd_SfHVdFRs,gDgDiDkm8-8,tqPdlyyGWwA,fOC8xMZwc6c,fsab4OStIns,X88aFdmeuEs,ArdxTvCnecI,D3AHfkRoP1s,y_nlc0q5sro,Ej28_XW4W60,4AQXmPGpibE,kME7PPqyMMM,BHMofKCvVsc,sWn3RgKYw-c,JTyFT51-4Jg,pdodcf-Nveg,uk7hjGZH2rQ,GemiJ-eRsUA,D3nu6fFJJn0,EHgZcveI69A,nV9q37J1-yc,ie7dGBj2pqQ,EDarlXHTIRw,RrtltlvlGfY,A-GuIMVY59Q,9iZBJGSgSLw,vrKPqy2d1tg,5ScEGHTBonE,9ulzVX61_3g,OoOFXVPLK0U,ug8DxCNQaZM,4O0tdFqSVDg,JHevkX6dwxM,2LGv8n5Ucp4,3XfHx9CxnRg,eHzwEzc3G6w,syr8N6N-XmY,ACMibnR9T8w,0Y_2nBENsac,M7SUYddOyTY,3g9k_9GnrCc,SVMX6CJPbu4,67qYQL_TxAs,kcRIO4m5YKA,jJpK1NjwsOE,Oo7gUvQ6CDI,TbiwJiChkIc,9rZRUThagu0,sru2H7Be65c,QjkMn2oLa-k,GxFN1P8uUN8,gtOmLoSN52Y,s3Dpa_ddHG0,mv9vXPK3H4Q,Oj5o3aFnflM,SGUnXoLm_Ao,y-z198AMIEI,bOMU3uy1uRs,KVuui1vwPqk,eI1qCou0s28,IWJoresGXEk,HizI5y33TWQ,Yip7l-oz-Uc,eSn_IC0t5JY,fP-BX5VfFDc,-4Ek168epWs,AmY0rC6MMtQ,VCvrXk5bLG0,Y9XaaYOmLkU,WivL1Ns3768,Az19yI_vRMo,66cdbGKeI1w,6GSU5Lh-ZjE,usLVC7c8F6E,TCMz5FQxjhc,8JaX71tJhhk,Z1QIzsr83S8,d2GEST_Bw5s,BuoLFi0XaOU,VzKn5tkewZ0,qRy0EoWwmZw,kg-l3yNScI8,1poJpXO6B9Y,olFt4xsQPD8,InnwVWv4a50,AYtRWKcTj1w,66EAs6cq7D0,zwQgzl0WZTk,0ZlOz6oBkRk,TE9IF0QOaNk,bQwtAzVDAQc,sJ0EYfMl9R8,jHndWjtK4XQ,FxnW728nfyE,--sTSZfbqj8,Q6CExGP0Xz8,cjNP3IaLHLE,vqeLyKU3nw4,etFdLi9G3HY,JV_xwnsDfjs,YaJIO2qaTxs,MN1w3f-V-UY,_WB1iMnWeOM,1lKYy6-cyPs,oj71VbHXCUw,WkfTQ-DZ9MM,StzUMXVqWbs,YWNpUy7Sieg,QJsbV9SLYNk,GKcpFeT76co,c1VM6tRsd5I,H2Ol0g-3nAE,WpCYgJY9amY,2iketa05RnQ,SDsp6ufPZmk,UK6yFQLjBYA,XZAtC3R4Svk,KH5FMzDl50g,7zpGShfBYTc,TTXoDqlOfJ4,djF3JDPN48o,JvJLx5daU5M,6-QKnM_HGAM,QVKS7aQGzzI,JePiLYU63fg,EG0lf0SJwC0,WqfFAgsXJXg,hjsjvGkPy5s,OzFrL-s8fUI,dV7dEbO_WAE,gvk-NGHe7Us,t1sf50OYPZA,vvjeiUT1Hvs,_ncFcvJTjMA,xZ23I-sRCHs,YvEz3Feso7g,FKOqDSGYsTw,HBOwKIEZoFI,UNsj5uJjwE8,uIMjZfAV1cQ,FkxwEfEoR_A,_8W7LuGfrP0,CAzusrQzi1U,by9HoyYB5pk,zo35O12B1_Q,82nn1OvKvFQ,28iu4jvmLj8,g-_RtNASqfc,iFLUnWW03-U,tvUdNKoIRPw,hry3ef9xlEw,wub6jjn7Cgs,7oyNkKKo2Ec,QRMG0pZljSw,frgOdF1Xd88,XixSYLNNAyg,l3T3b97Ypbg,Ybftshdjue8,1LSHL-qa55c,zkDE_x3B8XE,X0f_JlKGE20,YskKyUwlfXo,fGAHHAOS7B0,hoPVEuI3q78,0mLtpuOUTQY,RrWrit-f7h4,BeAAaBjje0s,EQoZxBsExeg,jV54Fud0WKk,B-3kbYcRy50,JJbucSEnbYc,gqpjJPlCxEU,3PTb_WRmdKY,UviLnmZr7FQ,J2S9lrWrtyM,X5gsR-RUnOA,qlvcYTBdVKg,91uu8j2zpVM,ThHzgOnREvc,-kS7Gw45rdI,qa4DDy4iUyE,INX8cNCD3PU,dCR1gnHUnvM,yWW-1pqUvdQ,0z-FPSl4ksQ,OOeiy0Er7YI,p--ZSvaMZcg,Ymm0qbNvm4I,yBchfN2CkfU,SvKvs-LD3is,5kHJTpitMi4,Y3gWMzG_RQ8,ZGlHdEzSPTY,EO3YduIgtHk,QEdaRqxFEEg,l5myYpkyXWs,B9pqrUnnpT4,_y8l2PnFBGg,XdzWUd64EmM,g8PfwsdQ_pY,GGVqPHqFI-c,o_sPsJPlJ_o,cEYCgYaIgj8,fk65fCjMOpU,yRdSZ1wzVNM,EJ6m4EDu2WE,5wme3B_8f-k,ug8MDqYCPRU,c9PsX_19zX4,q6SZEFI8G5Q,Ct8KZGoptKw,pAbgePw-L5s,M8MmjMz2Xbg,gXxs3BtF_FY,8yG-H3iPHwI,ngSyPQuLv4A,HA7XEbdSPGM,bsgk3Ttz5KI,4srqzOtkymA,-cnt6EYrPAs,OdpBRc39OvY,QmrkivAEdCA,_zZQrMbxVoA,pBc_iU7Mw8E,1Qfdje3_dSc,iAnysJZiFrc,FTM18Pg_fqs,IjTZd778S7s,OHGPZSikbmU,hozadcjlxrI,S7WtVfNtRWQ,nq-utmOx8iM,Hh6ppkNlhgo,Whi-OTJgE84,qpXEJy7IeZs,-5cXRk-AwiE,nJp2s5wZFzE,POGD5XKuAUA,dPlAnXX1XY4,IUg_zo62CTE,FsYySvQRp5Q,uaYMCVvhiWw,7DcZtuM6MNM,4T7dDxHS_mc,6MdVczIxu6k,lO6mhzsW_Uo,1h9tZS3-DsM,x2KN8DmqC2w,Ef8VIkaC7VQ,fmZc0uwjkAM,_ZgJtFc_KxU,LncrnWmNLcU,AWV9scilau4,6RgCcokk6no,zBj7sZB-h4o,a733Wv5p10M,KwOMPnwHTCQ,SwJcUrvFyjU,eDuCY8G38-0,mIALOfKIDTY,nrZN2-qIVrg,_s0w46b_pFo,T09ROKroyPc,B1LyDTxYm2M,Wz14-xEZOWY,uWTilkZ389I,OLRhnSeEwQw,perg9MRecVk,eok5B9a82Bk,eUdbW_NEJ3M,oZgvkNiu3so,1zB9zwvJoNQ,Ijs0BW0t0ps,w178yuaVG34,jNHIBv5sfFQ,Rl1N-MC5amg,3miZHzIqh2g,mnBUdsRVNTc,SeXX4KcXzJw,IaJo4yR-YJI,kIp_JyovFtg,DZ-hB069pIU,GdFgcpEel3M,NNb6fd9uM24,YJcK-_zxld0,1UqgRR06qow,rRhDwj33xBI,BWYys-zIAAs,SZjjHNxJvDA,a7X0YGq6cE8,suafaKuUZMs,WyBGn48-mZ0,gaAyc0zBWAw,wJ-iMVp7swM,hx1kxrX31h4,67MBhR6BIsw,eE-NyVK4xjo,I6NAAhF0jYo,WrMxxfVrNWk,PuKTUgqhe0c,kTbl6Ay8rsg,10lI2VgTBM0,yHeEHVHoNxM,ROAJBG-HMkQ,24SX102sFbo,Y_2-u3teUio,Oqjx_f2gsqI,7-c1wy5-2Wg,24e1_bPNx9k,KlGJi6xKxAQ,HwG9eZ9joGI,yq_bGXZeTOE,IOoCeAOfE5w,1EPZIw1bAxc,8oEk54oxCdY,388hjo_d584,-O2ox4GUpbU,5XVY5fC9GAs,WHQJ6-pOjaw,75yV2wZWmS0,WNwNxn4zWEI,APiX4a9dlHw,rEnxvJzu2Mk,zp73XfpQvMQ,LQ3h4MjZIfk,OeoOel1Th0w,kJ5zCGgWhd0,hHe8WhFqbiM,KDIQ_M4OFXQ,wPK2SK2GwrE,3Ox9ILSIBXY,w8FzlJwl8Uc,Fy_1EPoxKu8,df5-eAwh22E,U2KoJoKN6c0,6XiwuFckQqY,LfPfBdSsvhI,3osuLLPFu-s,u2F6AOcsDIw,rDOw2VmH9-4,AaJqxgkDCyE,Ojvxw2lciQo,Hx_GsV5vZeE,5-uRcTd3AwY,hHtW2t9qm8Q,t8_Y1w3Ml9E,uQPzXqGi6Xw,D_pZKK2fv_I,_bteJegmx6c,yv8cGIYj0JY,PoP1dauQogI,dyRBGBry694,85ZOleG5L2c,Mmfwx5BckHk,h7_VgyY5qOw,aGZBfv5cd4g,o0vhw1rGvHI,wIR2FlMGB1k,rXXskaC0cBk,bbhBJMaNDdQ,6jm_lJQc90M,C3lsVNUenzE,KrifV8_mvFY,VFMnNbkMDBw,I92-9B82PhQ,HlKrAPLKnAw,czYEOMNvdhk,LqgbeaDxFFo,l9ViLmdNwXk,pNLIIFFbxPA,lfutk3dOOk0,C9qZLDGlHMs,eDW_iMVu86Q,pMsoRYvK8Dg,zISLl7TQ8J0,gLssfVvk27M,qXJW0eW60tI,xfuzvya9JPA,ejMhYZWZy1E,mh12j8h431I,YAZ7IK3dspM,OtpD_tpxo5o,rRwVV1qBKpE,H5dcW-KNI1Q,lCYubpqgobI,gpHV3fpRTBs,UEBwA-CvPCM,uAEs_e-c9gI,7sPksJBzNCk,kbu9vEyvz-U,fJqs03pMlhw,P17W4Ce0wRo,CLEzqcaHmUM,5fGxr4Sf1nc,p4CuGpWY0tQ,1pvqGUOkIcI,bu_Nl0n4oA0,ICcRDyUGcdY,6mOVBNkCTFs,X45fYvfW4HQ,PxfyRXQoc0M,6PFyaolgqPA,SjvdSnnsa0Y,RHAWEojZkxc,U8mkKuIiArA,7qvro5CQRjc,OwYyd0Iisko,IyjSqsVBh34,YZ6O4Xjsufs,fzSSwkJWcI0,1m_Vf_p-jCs,3XEV41Qeais,0qk1ftHbh6Y,Lwi4XI1GZ8k", shorts:"91ydo18aD3I,YO5AqgS3450,L37GNwUh3zQ,ARj7f46p7z0,Z604Ir4KUTw,gB79Mp_yvAQ,67ltBOXOMh8,qjhH5WxOT_I,2WkynxBrYic,Qd_SfHVdFRs,ACMibnR9T8w,SVMX6CJPbu4,sru2H7Be65c,qa4DDy4iUyE,dCR1gnHUnvM,0z-FPSl4ksQ,OOeiy0Er7YI,p--ZSvaMZcg,yBchfN2CkfU,SvKvs-LD3is,ZGlHdEzSPTY,QEdaRqxFEEg,B9pqrUnnpT4,XdzWUd64EmM,g8PfwsdQ_pY,o_sPsJPlJ_o,fk65fCjMOpU,5wme3B_8f-k,QmrkivAEdCA,Hh6ppkNlhgo,Whi-OTJgE84,dPlAnXX1XY4,x2KN8DmqC2w,a733Wv5p10M,mIALOfKIDTY,T09ROKroyPc,OLRhnSeEwQw,eUdbW_NEJ3M,1zB9zwvJoNQ,Ijs0BW0t0ps,jNHIBv5sfFQ,Rl1N-MC5amg,3miZHzIqh2g,IaJo4yR-YJI,kIp_JyovFtg,DZ-hB069pIU,GdFgcpEel3M,WHQJ6-pOjaw,zp73XfpQvMQ,LQ3h4MjZIfk,OeoOel1Th0w,kJ5zCGgWhd0,hHe8WhFqbiM,U2KoJoKN6c0,3osuLLPFu-s,AaJqxgkDCyE,Hx_GsV5vZeE,D_pZKK2fv_I,yv8cGIYj0JY,Mmfwx5BckHk,6jm_lJQc90M,zISLl7TQ8J0,fJqs03pMlhw,Lwi4XI1GZ8k"}
 ];
 var includeShorts = false;
+var LS_KEY = "dozleRandom.v1";
+var savedState = null;
+try{ savedState = JSON.parse(localStorage.getItem(LS_KEY) || "null"); }catch(e){ savedState = null; }
+if (savedState && typeof savedState.includeShorts === "boolean") includeShorts = savedState.includeShorts;
 for (var ci = 0; ci < CHANNELS.length; ci++){
   var ch0 = CHANNELS[ci];
   ch0.list = ch0.ids.split(",");
@@ -320,7 +325,7 @@ for (var ci = 0; ci < CHANNELS.length; ci++){
     if (!sset[ch0.list[li]]) ch0.listNoShort.push(ch0.list[li]);
   }
   ch0.countNoShort = ch0.listNoShort.length;
-  ch0.selected = (ci === 0);
+  ch0.selected = (savedState && savedState.selected && savedState.selected.length)? (savedState.selected.indexOf(ci) >= 0) : (ci === 0);
   ch0.ids = null;
   ch0.shorts = null;
 }
@@ -382,6 +387,7 @@ function renderChannels(){
       lastId = null;
       renderChannels();
       buildPool();
+      saveState();
     });
   }
 }
@@ -389,10 +395,13 @@ renderChannels();
 buildPool();
 
 var includeShortsEl = document.getElementById("includeShorts");
+includeShortsEl.checked = includeShorts;
+buildPool();
 includeShortsEl.addEventListener("change", function(){
   includeShorts = includeShortsEl.checked;
   lastId = null;
   buildPool();
+  saveState();
 });
 
 /* ---------- slot machine ---------- */
@@ -420,6 +429,18 @@ var seen = {};
 var seenCount = 0;
 var history = [];
 var soundOn = true;
+if (savedState){
+  if (typeof savedState.draws === "number") draws = savedState.draws;
+  if (savedState.seen){ seen = savedState.seen; seenCount = Object.keys(seen).length; }
+  if (savedState.history && savedState.history.length){
+    history = savedState.history;
+    /* titleCache is filled lazily on draw */
+  }
+  if (typeof savedState.soundOn === "boolean"){ soundOn = savedState.soundOn; soundBtn.textContent = soundOn? "\uD83D\uDD0A ON": "\uD83D\uDD07 OFF"; }
+  if (typeof savedState.autoOpen === "boolean") autoOpen.checked = savedState.autoOpen;
+  statDraws.textContent = draws;
+  statUnique.textContent = seenCount;
+}
 var audioCtx = null;
 var drawToken = 0;
 var titleCache = {};
@@ -452,6 +473,7 @@ function fanfare(){
 soundBtn.addEventListener("click", function(){
   soundOn = !soundOn;
   soundBtn.textContent = soundOn? "🔊 ON": "🔇 OFF";
+  saveState();
   if (soundOn) beep(660, 0.08, "square", 0.05);
 });
 
@@ -532,6 +554,7 @@ function finish(entry){
   history.unshift(item);
   if (history.length > 10) history.length = 10;
   renderHistory();
+  saveState();
 
   if (titleCache[entry.id]){
     item.title = titleCache[entry.id];
@@ -550,6 +573,7 @@ function finish(entry){
         item.failed = true;
       }
       renderHistory();
+      saveState();
       if (token === drawToken){
         nowTitle.className = "now-title";
         nowTitle.textContent = title? title: "タイトルはYouTubeで確認してね";
@@ -577,6 +601,13 @@ function fetchTitle(id, cb){
   }).catch(function(){ cb(null); });
 }
 
+function saveState(){
+  try{
+    var sel = [];
+    for (var i = 0; i < CHANNELS.length; i++) if (CHANNELS[i].selected) sel.push(i);
+    localStorage.setItem(LS_KEY, JSON.stringify({history:history, draws:draws, seen:seen, selected:sel, includeShorts:includeShorts, soundOn:soundOn, autoOpen:autoOpen.checked}));
+  }catch(e){}
+}
 function renderHistory(){
   if (!history.length){ historyEmpty.style.display = "block"; historyList.innerHTML = ""; return; }
   historyEmpty.style.display = "none";
@@ -596,6 +627,14 @@ function renderHistory(){
   historyList.innerHTML = html;
 }
 
+autoOpen.addEventListener("change", saveState);
+var clearBtn = document.getElementById("clearHistory");
+if (clearBtn) clearBtn.addEventListener("click", function(){
+  history = []; draws = 0; seen = {}; seenCount = 0; lastId = null;
+  statDraws.textContent = 0; statUnique.textContent = 0;
+  renderHistory(); saveState();
+});
+renderHistory();
 goBtn.addEventListener("click", spin);
 againBtn.addEventListener("click", spin);
 </script>
